@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Driver & rigorous interval verifier for the exact __int128 Chebyshev trace enclosure engine.
 
-Validates exact integer totals W_{n,g}^{(b)} against Codex's Round 2 centers_15p5.tsv and
+Validates exact integer totals W_{n,g}^{(b)} against reference centers_15p5.tsv and
 centers_23.tsv, computing certified lower/upper bounds [L, U] and rigorous error radius
 including:
   1. Chebyshev truncation tail 2 * sum_{k>K} exp(-mu) I_k(mu)

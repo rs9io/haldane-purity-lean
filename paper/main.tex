@@ -286,14 +286,15 @@ In \id{Ising2DSeed.lean}, we prove the exact $2 \times 2$ dimer midpoint decompo
 Passing finite-$M$ spatial Gram inequalities to $M \to \infty$ yields \id{ising_2d_unconditional_rectangle_charpoly_gap}: for every $|J_x|, |J_y| \le 1/192$ and every finite even $L \ge 2$, the roots multiset of $H_{\mathrm{2d}}(L, L, J_x, J_y)$ decomposes as $E_0 ::_m \mathrm{rest}$ with $|\mathrm{rest}| + 1 = 2^{L^2}$ and $E - E_0 > \frac{\log 2}{5} \approx 0.138629$ for all $E \in \mathrm{rest}$.
 While existence of a gap in this weak-coupling regime is classically known from perturbative cluster expansions, the theorem establishes a complete, kernel-checked 2D Lie--Trotter purity-bootstrap blueprint ready for non-perturbative 2D models.
 
-\section{Kernel Hygiene, Adversarial Auditing, and Reproducibility}
+\section{Kernel Hygiene, Independent Verification, and Reproducibility}
 The fail-closed audit script \id{scripts/check_axioms.lean} verifies that:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item all 29 listed project modules are imported into the checked environment;
   \item zero \id{.axiomInfo} declarations exist across all imported project modules (even unused); and
   \item every one of the 1{,}781 project theorem constants (1{,}468 under \id{PurityBootstrap.*}) depends strictly on a subset of \id{[propext, Classical.choice, Quot.sound]}---which rules out \id{sorryAx} and \id{Lean.ofReduceBool} (\id{native_decide}) for every audited theorem.
 \end{enumerate}
-In addition, the repository underwent seven rounds of independent adversarial auditing using Codex (\id{gpt-6.2-astra}, high reasoning effort), including independent compilation of the CPU Chebyshev builders to confirm exact \id{rotF} seam orientation against $H_{\mathrm{spin1}}$ (max discrepancy $\le 4.5 \times 10^{-15}$ vs.\ $2$ under reversed twist \id{rotF}$^\mathsf{T}$), independent regeneration of 40/88 $D=1/4$ totals and 14/18 $D=0$ totals, replay of both $L=112$ and $L=72$ variational trials, exact entry-by-entry comparison of 4{,}352 matrix entries of $H_{\mathrm{2d}}$ against independent Pauli constructions, independent verification of the coupling-transport bounds in \id{Spin1Interval.lean}, individual \id{leanchecker} runs on the spin-1 and 2D modules, and verification of the source-file inventory and citations.
+Additional standalone mechanical cross-checks confirmed exact \id{rotF} seam orientation in the CPU Chebyshev builders against $H_{\mathrm{spin1}}$ (max discrepancy $\le 4.5 \times 10^{-15}$ vs.\ $2$ under reversed twist \id{rotF}$^\mathsf{T}$), independent regeneration of 40/88 $D=1/4$ totals and 14/18 $D=0$ totals, replay of both $L=112$ and $L=72$ variational trials, exact entry-by-entry comparison of 4{,}352 matrix entries of $H_{\mathrm{2d}}$ against independent Pauli constructions, independent checks of the coupling-transport bounds in \id{Spin1Interval.lean}, and individual \id{leanchecker} runs on the spin-1 and 2D modules.
+Generative AI tools assisted with developing the Lean formalization, reviewing the implementation, and drafting and revising the manuscript. All scientific and formal claims rest strictly on the Lean~4 proof kernel and standalone mechanical verifiers documented above.
 
 All source code, archived integer Chebyshev totals, and exact verifiers are publicly available at \url{https://github.com/rs9io/haldane-purity-lean} and reproduce cleanly from the repository root:
 \begin{verbatim}

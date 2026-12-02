@@ -4,7 +4,7 @@ Exact integer & rational witness generator/verifier for Candidate E:
   H = -sum_i Z_i Z_{i+1} - g sum_i X_i X_{i+1} - h sum_i X_i
 on the coupling rectangle (g, h) in [15/128, 16/128] x [47/128, 48/128].
 
-Reproduces Codex Round 1's exact rational bounds on Q_+(8, 6) at all 4 corners,
+Reproduces exact rational bounds on Q_+(8, 6) at all 4 corners,
 checks the 3 rounded coupled updates to (L_0, beta_0) = (64, 48), and inspects
 D_8 / D_16 symmetry orbit dimensions for fast in-Lean verification.
 """
@@ -104,7 +104,7 @@ def trace_exp_B_exact_upper(H128: list[list[int]], deg: int = 320) -> tuple[Frac
 
 
 def generate_trial_16() -> tuple[list[int], int, int, int, int]:
-    """Regenerate Codex's 16-site integer trial vector in even-X sector at (g, h) = (1/8, 3/8),
+    """Regenerate the 16-site integer trial vector in even-X sector at (g, h) = (1/8, 3/8),
     and compute its exact integer Rayleigh forms:
       norm2 = <v, v>
       f_zz  = <v, (-sum Z_i Z_{i+1}) v>
@@ -207,7 +207,7 @@ def main() -> None:
     print("\n1. Generating 16-site integer trial vector (300 power steps)...")
     v, norm2, f_zz, f_xx, f_x = generate_trial_16()
     print(f"   norm2 = {norm2}")
-    print(f"   Codex = 20136008109374295350016434 (match={norm2 == 20136008109374295350016434})")
+    print(f"   Expected = 20136008109374295350016434 (match={norm2 == 20136008109374295350016434})")
     print(f"   f_zz  = {f_zz}")
     print(f"   f_xx  = {f_xx}")
     print(f"   f_x   = {f_x}")
